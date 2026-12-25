@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en" translate="no" class="hp-shell">
 <head>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
@@ -568,6 +568,29 @@
 .btn-hub{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
 html{touch-action:manipulation;}
 </style>
+<link rel="stylesheet" href="/quest-kit/shell.css?v=1">
+<script src="/quest-kit/shell.js?v=1"></script>
+<style>
+/* ── layout for this quest (shared parts: /quest-kit/shell.css) ── */
+.screen.active{gap:14px;}
+.score-display,.timer-num{font-size:.85rem;}.category-badge{font-size:.8rem;}
+.btn.secondary{font:700 1rem/1.5 'Zen Maru Gothic','Fredoka',sans-serif;padding:9px 24px;}
+.difficulty-grid.mini .diff-desc{font-size:.8rem;}.difficulty-card{opacity:.86;}
+@media(max-width:519px){.difficulty-grid.mini{grid-template-columns:repeat(3,1fr);}}
+#screen-game.active{gap:10px;}
+.question-area{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;padding:10px 16px;}
+.question-area .jp-hint{margin:0;}.hint-emoji{margin:0;}.question-area .category-badge{margin:0;}
+.canvas-buttons{margin-top:4px;}.feedback{margin-top:2px;min-height:26px;}
+.svg-wrapper{height:clamp(190px,30vh,240px);}
+@media(min-width:700px){
+  .container{width:min(1040px,95vw);}
+  #screen-title{max-width:860px;}
+  .jp-hint{font-size:2rem;}.hint-emoji{font-size:3.4rem;}.lives{font-size:1.5rem;}.score-display,.timer-num{font-size:1rem;}
+  .svg-wrapper{height:clamp(240px,calc(100vh - 390px),470px);}
+  .drawing-path{stroke-width:6;}
+  .canvas-btn{font-size:1.1rem;padding:13px 26px;min-height:54px;}.canvas-btn.submit{padding:13px 44px;}
+}
+</style>
 </head>
 <body>
 
@@ -577,6 +600,7 @@ html{touch-action:manipulation;}
 
   <!-- ════ TITLE SCREEN ════ -->
   <div id="screen-title" class="screen active">
+    <a class="hp-home" href="https://herosproof.com/" aria-label="Home / ホーム">🏠<span class="w">ホーム</span></a>
     <a href="https://herosproof.com/" class="title-header">
       <img src="logo.png" alt="Hero's Proof" class="logo-img"
            onload="document.getElementById('wq-fallback').style.display='none';"
@@ -589,21 +613,7 @@ html{touch-action:manipulation;}
       <div class="header-divider"></div>
     </a>
 
-    <div class="instructions">
-      <div class="en">👀 Look at the Japanese word</div>
-      <div class="jp"><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>見<rt>み</rt></ruby>て…</div>
-      <div class="en">🤷 Click Hint if you need help</div>
-      <div class="jp"><ruby>困<rt>こま</rt></ruby>ったらヒントのボタンを<ruby>押<rt>お</rt></ruby>して…</div>
-      <div class="en">✍️ Write the English word with your pen or finger!</div>
-      <div class="jp">ペンか<ruby>指<rt>ゆび</rt></ruby>で<ruby>英単語<rt>えいたんご</rt></ruby>を<ruby>書<rt>か</rt></ruby>こう！</div>
-      <div class="en">📝 Practice spelling and handwriting!</div>
-      <div class="jp">つづりと<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>だよ！</div>
-      <div class="en">⏱️ 30 seconds per question</div>
-      <div class="jp">1もん30びょうでこたえてね。</div>
-      <div class="en">❤️ 3 mistakes = Game Over!</div>
-      <div class="jp">3かいまちがえたらゲームオーバー！</div>
-    </div>
-
+    
     <div class="mode-buttons">
       <div class="title-diff-label">Choose Difficulty・なんいどを<ruby>選<rt>えら</rt></ruby>ぼう</div>
       <div class="difficulty-grid mini">
@@ -623,10 +633,17 @@ html{touch-action:manipulation;}
           <div class="diff-desc">5〜7 letters・むずかしい</div>
         </div>
       </div>
-      <button class="btn" onclick="startGame(selectedDiff)">▶ START・スタート</button>
       <button class="btn secondary" onclick="openGallery()">🖼️ My Handwriting・わたしの<ruby>字<rt>じ</rt></ruby></button>
     </div>
-    <a href="https://herosproof.com/" class="btn-hub">🏠 Home・ホームへ</a>
+    <div class="how">
+      <div><i>👀</i><b>Look at the Japanese word</b><span><ruby>日本語<rt>にほんご</rt></ruby>を<ruby>見<rt>み</rt></ruby>て…</span></div>
+      <div><i>🤷</i><b>Click Hint if you need help</b><span><ruby>困<rt>こま</rt></ruby>ったらヒントのボタンを<ruby>押<rt>お</rt></ruby>して…</span></div>
+      <div><i>✍️</i><b>Write the English word with your pen or finger!</b><span>ペンか<ruby>指<rt>ゆび</rt></ruby>で<ruby>英単語<rt>えいたんご</rt></ruby>を<ruby>書<rt>か</rt></ruby>こう！</span></div>
+      <div><i>📝</i><b>Practice spelling and handwriting!</b><span>つづりと<ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>だよ！</span></div>
+      <div><i>⏱️</i><b>30 seconds per question</b><span>1もん30びょうでこたえてね。</span></div>
+      <div><i>❤️</i><b>3 mistakes = Game Over!</b><span>3かいまちがえたらゲームオーバー！</span></div>
+    </div>
+    <div class="hp-dock"><button class="hp-go" onclick="startGame(selectedDiff)">▶ はじめる<small>START</small></button></div>
   </div>
 
   <!-- ════ GAME SCREEN ════ -->
@@ -920,6 +937,7 @@ function setupSVG() {
   const rect = wrapper.getBoundingClientRect();
   svgWidth = rect.width; svgHeight = rect.height;
   svg.setAttribute('viewBox',`0 0 ${svgWidth} ${svgHeight}`);
+  svg.setAttribute('preserveAspectRatio','none'); /* ink stays under the pen if the tablet is turned */
   drawGuideLines();
   svg.onpointerdown = startDraw;
   svg.onpointermove = continueDraw;
@@ -927,6 +945,11 @@ function setupSVG() {
   svg.onpointercancel = endDraw;
   svg.onpointerleave = endDraw;
 }
+
+/* tablet turned or window resized: refit the lines while nothing is written yet */
+window.addEventListener('resize',()=>{
+  if(svg&&paths.length===0&&document.getElementById('screen-game').classList.contains('active')){setupSVG();updateGuideTextSize();}
+});
 
 function drawGuideLines() {
   const guidesGroup = svg.querySelector('.guide-lines');
@@ -1471,9 +1494,12 @@ function submitAnswer() {
   clearRecoMarks();
 
   /* ── PRIMARY: real letter recognition ── */
-  const strokes = paths.filter(p=>p.points.length>=1).map(p=>p.points.map(pt=>[pt.x,pt.y]));
+  /* the recognizer is tuned for a 200px-tall area, so hand it the ink at that size */
+  const RK = 200/svgHeight;
+  const strokes = paths.filter(p=>p.points.length>=1).map(p=>p.points.map(pt=>[pt.x*RK,pt.y*RK]));
   let reco = null;
-  try { reco = HPReco.judgeWord(strokes, q.en); } catch(e){ window.hpDebugLog('reco error: '+e); }
+  try { reco = HPReco.judgeWord(strokes, q.en);
+    if (reco) reco.letters.forEach(l=>{ if(l.box) l.box={minX:l.box.minX/RK,maxX:l.box.maxX/RK,minY:l.box.minY/RK,maxY:l.box.maxY/RK}; }); } catch(e){ window.hpDebugLog('reco error: '+e); }
   if (reco) {
     reco.letters.forEach((l,i)=>window.hpDebugLog('reco '+(i+1)+': want '+l.want+' got '+l.got+(l.pass?' \u2713':' \u2717')+' ('+l.score+'/'+l.bestScore+')'));
     if (reco.misses > 0) {
